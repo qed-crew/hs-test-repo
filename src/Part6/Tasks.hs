@@ -58,7 +58,7 @@ zero w h = zeroMatrix (h, w)
 -- Перемножение матриц
 multiplyMatrix :: Matrix m => m -> m -> m
 multiplyMatrix a b
-  | wa /= hb = undefined
+  | wa /= hb = error "Cannot multiple matrices due to different dimensions"
   | otherwise = foldr up (zeroMatrix (ha, wb)) [(x, y) | x <- [0..ha-1], y <- [0..wb-1]]
   where
     (ha, wa) = shape a
@@ -70,7 +70,7 @@ multiplyMatrix a b
 -- Определитель матрицы
 determinant :: Matrix m => m -> Int
 determinant m
-  | h /= w = undefined
+  | h /= w = error "Cannot calculate determinant for non-square matrix"
   | otherwise = sum $ map (\p -> sign p * prodAtP p) (L.permutations [0..h-1])
   where
     (h, w) = shape m
